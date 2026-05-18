@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Overview — {{ block.super }}{% endblock %}
+{% block topbar_title %}System Overview{% endblock %}
+{% block content %}
+{% include "includes/page_header.html" with title="System Overview" subtitle="Platform health and operational status" %}
+<div class="stats-grid">
+    <article class="stat-card success"><p class="stat-label">API Status</p><p class="stat-value">Online</p><p class="stat-meta">All services operational</p></article>
+    <article class="stat-card"><p class="stat-label">Database</p><p class="stat-value">MySQL</p><p class="stat-meta">Connected</p></article>
+    <article class="stat-card"><p class="stat-label">WebSockets</p><p class="stat-value">Active</p><p class="stat-meta">Channels enabled</p></article>
+</div>
+{% endblock %}

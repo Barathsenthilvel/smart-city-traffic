@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Analytics — {{ block.super }}{% endblock %}
+{% block topbar_title %}Analytics{% endblock %}
+{% block content %}
+{% include "includes/page_header.html" with title="Analytics Dashboard" subtitle="Traffic insights and performance metrics" %}
+<div class="module-grid">
+    <article class="module-card">
+        <div class="module-icon blue"><i class="bi bi-file-earmark-bar-graph"></i></div>
+        <h2>Traffic Reports</h2>
+        <p>View aggregated daily reports per city.</p>
+        <a href="{% url 'analytics_app:reports' %}" class="btn btn-primary">View Reports</a>
+    </article>
+</div>
+{% endblock %}

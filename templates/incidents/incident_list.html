@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Incidents ? {{ block.super }}{% endblock %}
+{% block topbar_title %}Incidents{% endblock %}
+{% block content %}
+{% include "includes/page_header.html" with title="Incidents" subtitle="Road events and traffic alerts" %}
+<div class="panel">
+    <div class="panel-header"><h2>All Incidents</h2></div>
+    {% if incidents %}
+    <table class="data-table">
+        <thead><tr><th>Title</th><th>Type</th><th>Severity</th><th>Status</th><th>Zone</th><th></th></tr></thead>
+        <tbody>
+        {% for incident in incidents %}
+        <tr>
+            <td><strong>{{ incident.title }}</strong></td>
+            <td>{{ incident.get_incident_type_display }}</td>
+            <td><span class="badge badge-{{ incident.severity }}">{{ incident.get_severity_display }}</span></td>
+            <td><span class="badge badge-{{ incident.status }}">{{ incident.get_status_display }}</span></td>
+            <td>{{ incident.zone }}</td>
+            <td><a href="{% url 'incidents:detail' incident.pk %}">Details</a></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><i class="bi bi-exclamation-triangle"></i><p>No incidents reported.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ simulation.name }} — {{ block.super }}{% endblock %}
+{% block topbar_title %}Simulation{% endblock %}
+{% block content %}
+<nav class="breadcrumb"><a href="{% url 'simulation:list' %}">Simulations</a> / {{ simulation.name }}</nav>
+{% include "includes/page_header.html" with title=simulation.name subtitle=simulation.city.name %}
+
+<div class="detail-grid">
+    <div class="detail-item"><dt>Status</dt><dd><span class="badge badge-{{ simulation.status }}">{{ simulation.get_status_display }}</span></dd></div>
+    <div class="detail-item"><dt>City</dt><dd>{{ simulation.city }}</dd></div>
+    <div class="detail-item"><dt>Created</dt><dd>{{ simulation.created_at }}</dd></div>
+</div>
+{% endblock %}

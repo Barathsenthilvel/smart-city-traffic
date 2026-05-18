@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Simulation — {{ block.super }}{% endblock %}
+{% block topbar_title %}Simulation{% endblock %}
+{% block content %}
+{% include "includes/page_header.html" with title="Traffic Simulations" subtitle="Scenario modeling and what-if analysis" %}
+<div class="panel">
+    <div class="panel-header"><h2>Simulations</h2></div>
+    {% if simulations %}
+    <table class="data-table">
+        <thead><tr><th>Name</th><th>City</th><th>Status</th><th>Created</th><th></th></tr></thead>
+        <tbody>
+        {% for s in simulations %}
+        <tr>
+            <td><strong>{{ s.name }}</strong></td>
+            <td>{{ s.city }}</td>
+            <td><span class="badge badge-{{ s.status }}">{{ s.get_status_display }}</span></td>
+            <td>{{ s.created_at }}</td>
+            <td><a href="{% url 'simulation:detail' s.pk %}">View</a></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><i class="bi bi-cpu"></i><p>No simulations created.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

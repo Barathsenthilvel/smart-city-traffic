@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Notifications — {{ block.super }}{% endblock %}
+{% block topbar_title %}Notifications{% endblock %}
+{% block content %}
+{% include "includes/page_header.html" with title="Notifications" subtitle="Alerts and system messages" %}
+<div class="panel">
+    <div class="panel-header"><h2>Your Notifications</h2></div>
+    {% if notifications %}
+    <table class="data-table">
+        <thead><tr><th>Title</th><th>Message</th><th>Type</th><th>Read</th><th>Time</th></tr></thead>
+        <tbody>
+        {% for n in notifications %}
+        <tr>
+            <td><strong>{{ n.title }}</strong></td>
+            <td>{{ n.message|truncatewords:12 }}</td>
+            <td><span class="badge badge-{{ n.notification_type }}">{{ n.get_notification_type_display }}</span></td>
+            <td>{% if n.is_read %}<span class="badge badge-success">Read</span>{% else %}<span class="badge badge-warning">New</span>{% endif %}</td>
+            <td>{{ n.created_at }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><i class="bi bi-bell"></i><p>No notifications yet.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

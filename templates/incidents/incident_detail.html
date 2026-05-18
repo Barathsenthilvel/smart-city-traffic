@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ incident.title }} — {{ block.super }}{% endblock %}
+{% block topbar_title %}Incident{% endblock %}
+{% block content %}
+<nav class="breadcrumb"><a href="{% url 'incidents:list' %}">Incidents</a> / {{ incident.title }}</nav>
+{% include "includes/page_header.html" with title=incident.title subtitle=incident.zone.name %}
+
+<div class="detail-grid" style="margin-bottom: 1.5rem;">
+    <div class="detail-item"><dt>Type</dt><dd>{{ incident.get_incident_type_display }}</dd></div>
+    <div class="detail-item"><dt>Severity</dt><dd><span class="badge badge-{{ incident.severity }}">{{ incident.get_severity_display }}</span></dd></div>
+    <div class="detail-item"><dt>Status</dt><dd><span class="badge badge-{{ incident.status }}">{{ incident.get_status_display }}</span></dd></div>
+    <div class="detail-item"><dt>Reported</dt><dd>{{ incident.reported_at }}</dd></div>
+</div>
+
+<div class="panel">
+    <div class="panel-header"><h2>Description</h2></div>
+    <div style="padding: 1.25rem;">{{ incident.description }}</div>
+</div>
+{% endblock %}

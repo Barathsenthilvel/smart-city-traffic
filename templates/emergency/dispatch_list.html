@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Emergency — {{ block.super }}{% endblock %}
+{% block topbar_title %}Emergency{% endblock %}
+{% block content %}
+{% include "includes/page_header.html" with title="Emergency Dispatches" subtitle="Active emergency service responses" %}
+<div class="panel">
+    <div class="panel-header"><h2>Dispatches</h2></div>
+    {% if dispatches %}
+    <table class="data-table">
+        <thead><tr><th>ID</th><th>Service</th><th>Status</th><th>Priority</th><th>Created</th></tr></thead>
+        <tbody>
+        {% for dispatch in dispatches %}
+        <tr>
+            <td>#{{ dispatch.pk }}</td>
+            <td>{{ dispatch.service }}</td>
+            <td><span class="badge badge-{{ dispatch.status }}">{{ dispatch.get_status_display }}</span></td>
+            <td>{{ dispatch.priority }}</td>
+            <td>{{ dispatch.created_at }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><i class="bi bi-hospital"></i><p>No active dispatches.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

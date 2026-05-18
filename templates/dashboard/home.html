@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard �?{{ block.super }}{% endblock %}
+{% block topbar_title %}Dashboard{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <h1>Welcome back, {{ user.first_name|default:user.username }}</h1>
+    <p class="subtitle">Real-time overview of smart city traffic operations</p>
+</header>
+
+<section class="stats-grid">
+    <article class="stat-card">
+        <p class="stat-label">Active Cities</p>
+        <p class="stat-value">{{ stats.cities }}</p>
+        <p class="stat-meta">Monitored urban zones</p>
+    </article>
+    <article class="stat-card success">
+        <p class="stat-label">Traffic Sensors</p>
+        <p class="stat-value">{{ stats.sensors }}</p>
+        <p class="stat-meta">Online &amp; reporting</p>
+    </article>
+    <article class="stat-card warning">
+        <p class="stat-label">Open Incidents</p>
+        <p class="stat-value">{{ stats.open_incidents }}</p>
+        <p class="stat-meta">Requires attention</p>
+    </article>
+    <article class="stat-card danger">
+        <p class="stat-label">Active Dispatches</p>
+        <p class="stat-value">{{ stats.active_dispatches }}</p>
+        <p class="stat-meta">Emergency response</p>
+    </article>
+</section>
+
+<section class="module-grid">
+    <article class="module-card">
+        <div class="module-icon cyan"><i class="bi bi-buildings"></i></div>
+        <h2>Cities &amp; Zones</h2>
+        <p>Manage monitored cities, districts, and geographic coverage areas.</p>
+        <a href="{% url 'cities:list' %}" class="btn btn-primary">View Cities <i class="bi bi-arrow-right"></i></a>
+    </article>
+    <article class="module-card">
+        <div class="module-icon amber"><i class="bi bi-signpost-split"></i></div>
+        <h2>Traffic Monitoring</h2>
+        <p>Sensor readings, vehicle counts, and congestion levels.</p>
+        <a href="{% url 'traffic:sensors' %}" class="btn btn-primary">View Sensors <i class="bi bi-arrow-right"></i></a>
+    </article>
+    <article class="module-card">
+        <div class="module-icon red"><i class="bi bi-exclamation-triangle"></i></div>
+        <h2>Incidents</h2>
+        <p>Accidents, roadblocks, construction, and weather alerts.</p>
+        <a href="{% url 'incidents:list' %}" class="btn btn-primary">View Incidents <i class="bi bi-arrow-right"></i></a>
+    </article>
+    <article class="module-card">
+        <div class="module-icon green"><i class="bi bi-hospital"></i></div>
+        <h2>Emergency</h2>
+        <p>Dispatch police, fire, medical, and rescue services.</p>
+        <a href="{% url 'emergency:dispatches' %}" class="btn btn-primary">View Dispatches <i class="bi bi-arrow-right"></i></a>
+    </article>
+    <article class="module-card">
+        <div class="module-icon blue"><i class="bi bi-graph-up-arrow"></i></div>
+        <h2>Analytics</h2>
+        <p>Aggregated traffic reports and congestion insights.</p>
+        <a href="{% url 'analytics_app:dashboard' %}" class="btn btn-primary">Open Analytics <i class="bi bi-arrow-right"></i></a>
+    </article>
+    <article class="module-card">
+        <div class="module-icon purple"><i class="bi bi-cpu"></i></div>
+        <h2>Simulation</h2>
+        <p>Run traffic scenario models and what-if analysis.</p>
+        <a href="{% url 'simulation:list' %}" class="btn btn-primary">Run Simulation <i class="bi bi-arrow-right"></i></a>
+    </article>
+</section>
+{% endblock %}

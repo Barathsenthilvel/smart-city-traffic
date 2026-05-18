@@ -1,0 +1,53 @@
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="sidebar-brand-icon"><i class="bi bi-bezier2"></i></div>
+        <div class="sidebar-brand-text">
+            Smart City
+            <span>Traffic Monitor</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        {% for section in role_menu_sections %}
+        <p class="nav-section-label">{{ section.section }}</p>
+        {% for item in section.items %}
+        <a href="{% url item.url_name %}"
+           class="{% if request.resolver_match.view_name == item.url_name %}active{% endif %}">
+            <i class="bi bi-{{ item.icon }}"></i> {{ item.label }}
+        </a>
+        {% endfor %}
+        {% empty %}
+        <p class="nav-section-label">No menu items for your role.</p>
+        {% endfor %}
+
+        {% if user.is_super_admin or user.role == 'super_admin' or user.role == 'city_admin' %}
+        <p class="nav-section-label">Administration</p>
+        <a href="{% url 'accounts:user_management' %}">
+            <i class="bi bi-people"></i> User Management
+        </a>
+        <a href="{% url 'admin:index' %}">
+            <i class="bi bi-gear"></i> Django Admin
+        </a>
+        {% endif %}
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="user-chip">
+            {% if user.profile_image %}
+            <img src="{{ user.profile_image.url }}" alt="" class="user-avatar rounded-circle" style="width:36px;height:36px;object-fit:cover;">
+            {% else %}
+            <div class="user-avatar">{{ user.username|slice:":1"|upper }}</div>
+            {% endif %}
+            <div class="user-chip-info">
+                <div class="user-chip-name">{{ user.full_name|default:user.username }}</div>
+                <div class="user-chip-role">{{ user_role_display }}</div>
+            </div>
+        </div>
+        <a href="{% url 'accounts:profile' %}" class="btn btn-ghost btn-sm btn-block">
+            <i class="bi bi-person"></i> Profile
+        </a>
+        <a href="{% url 'accounts:logout' %}" class="btn btn-ghost btn-sm btn-block">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
+</aside>

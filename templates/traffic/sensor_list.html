@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Traffic Sensors - {{ block.super }}{% endblock %}
+{% block topbar_title %}Traffic{% endblock %}
+{% block content %}
+{% include "includes/page_header.html" with title="Traffic Sensors" subtitle="Live sensor network across all zones" %}
+<div class="panel">
+    <div class="panel-header"><h2>Sensors</h2><a href="{% url 'traffic:readings' %}" class="btn btn-ghost btn-sm">View Readings</a></div>
+    {% if sensors %}
+    <table class="data-table">
+        <thead><tr><th>ID</th><th>Name</th><th>Zone</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for sensor in sensors %}
+        <tr>
+            <td><code>{{ sensor.sensor_id }}</code></td>
+            <td>{{ sensor.name }}</td>
+            <td>{{ sensor.zone }}</td>
+            <td>{% if sensor.is_active %}<span class="badge badge-success">Online</span>{% else %}<span class="badge badge-danger">Offline</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><i class="bi bi-signpost-split"></i><p>No sensors configured.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

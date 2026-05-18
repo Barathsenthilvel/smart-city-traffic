@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Reports — {{ block.super }}{% endblock %}
+{% block topbar_title %}Reports{% endblock %}
+{% block content %}
+{% include "includes/page_header.html" with title="Traffic Reports" subtitle="Daily congestion analytics" %}
+<div class="panel">
+    <div class="panel-header"><h2>Reports</h2></div>
+    {% if reports %}
+    <table class="data-table">
+        <thead><tr><th>City</th><th>Date</th><th>Congestion Score</th><th>Incidents</th></tr></thead>
+        <tbody>
+        {% for report in reports %}
+        <tr>
+            <td>{{ report.city.name }}</td>
+            <td>{{ report.report_date }}</td>
+            <td>{{ report.avg_congestion_score }}</td>
+            <td>{{ report.total_incidents }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><i class="bi bi-graph-up"></i><p>No reports generated yet.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

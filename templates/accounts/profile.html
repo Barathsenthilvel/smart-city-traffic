@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Profile - {{ block.super }}{% endblock %}
+{% block topbar_title %}Profile{% endblock %}
+{% block content %}
+{% include "includes/page_header.html" with title="User Profile" subtitle=user_role_display %}
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="panel p-4 text-center">
+            {% if user.profile_image %}
+            <img src="{{ user.profile_image.url }}" class="rounded-circle mb-3" width="120" height="120" alt="Profile">
+            {% else %}
+            <motion class="user-avatar mx-auto mb-3" style="width:80px;height:80px;font-size:2rem;">{{ user.username|slice:":1"|upper }}</motion>
+            {% endif %}
+            <h3 class="text-white">{{ user.full_name|default:user.username }}</h3>
+            <span class="badge badge-info">{{ user.get_role_display }}</span>
+        </motion>
+    </motion>
+    <div class="col-md-8">
+        <div class="panel p-4">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label text-white-50">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}<motion class="text-danger small">{{ field.errors }}</motion>{% endif %}
+                </motion>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary">Save Profile</button>
+            </form>
+        </motion>
+    </motion>
+</div>
+{% endblock %}

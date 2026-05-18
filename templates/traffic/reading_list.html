@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Traffic Readings ? {{ block.super }}{% endblock %}
+{% block topbar_title %}Readings{% endblock %}
+{% block content %}
+{% include "includes/page_header.html" with title="Traffic Readings" subtitle="Historical sensor data" %}
+<div class="panel">
+    <div class="panel-header"><h2>Readings</h2><a href="{% url 'traffic:sensors' %}" class="btn btn-ghost btn-sm">Back to Sensors</a></div>
+    {% if readings %}
+    <table class="data-table">
+        <thead><tr><th>Sensor</th><th>Vehicles</th><th>Speed</th><th>Congestion</th><th>Time</th></tr></thead>
+        <tbody>
+        {% for reading in readings %}
+        <tr>
+            <td><code>{{ reading.sensor.sensor_id }}</code></td>
+            <td>{{ reading.vehicle_count }}</td>
+            <td>{{ reading.average_speed }} km/h</td>
+            <td><span class="badge badge-{{ reading.congestion_level }}">{{ reading.get_congestion_level_display }}</span></td>
+            <td>{{ reading.recorded_at }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><i class="bi bi-bar-chart"></i><p>No readings available.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

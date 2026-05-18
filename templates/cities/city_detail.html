@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ city.name }} - {{ block.super }}{% endblock %}
+{% block topbar_title %}{{ city.name }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb"><a href="{% url 'cities:list' %}">Cities</a> / {{ city.name }}</nav>
+{% include "includes/page_header.html" with title=city.name subtitle=city.code %}
+
+<div class="detail-grid" style="margin-bottom: 1.5rem;">
+    <div class="detail-item"><dt>Country</dt><dd>{{ city.country|default:"N/A" }}</dd></div>
+    <div class="detail-item"><dt>Population</dt><dd>{{ city.population|default:"N/A" }}</dd></div>
+    <div class="detail-item"><dt>Status</dt><dd>{% if city.is_active %}<span class="badge badge-success">Active</span>{% else %}<span class="badge badge-danger">Inactive</span>{% endif %}</dd></div>
+</div>
+
+<div class="panel">
+    <div class="panel-header"><h2>Zones</h2></div>
+    {% if city.zones.all %}
+    <table class="data-table">
+        <thead><tr><th>Name</th><th>Code</th><th>Description</th></tr></thead>
+        <tbody>
+        {% for zone in city.zones.all %}
+        <tr><td>{{ zone.name }}</td><td><code>{{ zone.code }}</code></td><td>{{ zone.description|default:"N/A" }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><i class="bi bi-map"></i><p>No zones defined for this city.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

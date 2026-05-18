@@ -1,0 +1,16 @@
+# Core
+Django>=5.2,<6.0
+django-environ>=0.12.0
+
+# ASGI / WebSockets
+channels>=4.2.0
+channels-redis>=4.2.0
+daphne>=4.1.0
+
+# Database (MySQL)
+PyMySQL>=1.1.0
+
+# Utilities
+python-dotenv>=1.0.0
+whitenoise>=6.9.0
+Pillow>=10.0.0
